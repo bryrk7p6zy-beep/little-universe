@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Asma — A Little Universe of Appreciation</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display, Poppins, and Dancing Script -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Poppins', 'sans-serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                    },
+                    colors: {
+                        midnight: '#090b1a',
+                        twilight: '#131731',
+                        rosegold: '#e8b4b8',
+                        amberwarm: '#f6d198',
+                        lavender: '#c8b6ff',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Atmospheric Styling & Animations */
+        body {
+            background: radial-gradient(circle at 50% 0%, #1d1a3b 0%, #0d1026 45%, #070814 100%);
+            color: #f8f4f9;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Glassmorphism Utility */
+        .glass {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .glass-strong {
+            background: rgba(19, 23, 49, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(232, 180, 184, 0.25);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(246, 209, 152, 0.2);
+        }
+
+        /* Gradient Text */
+        .text-celestial {
+            background: linear-gradient(135deg, #f6d198 0%, #e8b4b8 50%, #c8b6ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* 3D Flip Cards */
+        .flip-card {
+            perspective: 1200px;
+            min-height: 260px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Floating & Glowing Keyframes */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 25px rgba(232, 180, 184, 0.35), 0 0 50px rgba(200, 182, 255, 0.15); }
+            50% { box-shadow: 0 0 40px rgba(246, 209, 152, 0.55), 0 0 80px rgba(232, 180, 184, 0.3); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.4; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        .animate-glow {
+            animation: pulseGlow 3.5s ease-in-out infinite;
+        }
+
+        .animate-twinkle {
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Edit Mode Visual Cue */
+        body.edit-mode [data-editable] {
+            outline: 1px dashed rgba(246, 209, 152, 0.7);
+            outline-offset: 4px;
+            border-radius: 6px;
+            background: rgba(246, 209, 152, 0.06);
+            cursor: text;
+        }
+
+        body.edit-mode [data-editable]:focus {
+            outline: 2px solid #f6d198;
+            background: rgba(246, 209, 152, 0.12);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090b1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #e8b4b8, #c8b6ff);
+            border-radius: 10px;
+        }
+
+        /* Ambient Orbs */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.25;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-rosegold/30 selection:text-white">
+
+    <!-- Background Canvases -->
+    <canvas id="starfieldCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <canvas id="sparkleCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
+    <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+    <!-- Soft Ambient Glow Orbs -->
+    <div class="ambient-orb w-96 h-96 bg-lavender top-[-100px] left-[-100px]"></div>
+    <div class="ambient-orb w-[30rem] h-[30rem] bg-rosegold bottom-[10%] right-[-150px]"></div>
+    <div class="ambient-orb w-80 h-80 bg-amberwarm top-[45%] left-[20%] opacity-15"></div>
+
+    <!-- Floating Edit Mode Pill & Notice -->
+    <div class="fixed top-4 right-4 z-50 flex flex-col items-end gap-2">
+        <button id="editModeBtn" onclick="toggleEditMode()" class="glass-strong px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-amberwarm flex items-center gap-2 hover:scale-105 transition-transform shadow-lg border border-amberwarm/30">
+            <i data-lucide="pen-line" class="w-4 h-4"></i>
+            <span id="editModeLabel">Edit Mode</span>
+        </button>
+        <div id="editNotice" class="hidden glass-strong px-3 py-1.5 rounded-xl text-[11px] text-rosegold/90 max-w-[230px] text-right shadow-md">
+            Click any highlighted text to personalize it. Changes save automatically in your browser.
+        </div>
+    </div>
+
+    <!-- 1. GRAND OPENING / ENVELOPE GATE -->
+    <div id="openingGate" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center transition-all duration-1000 ease-in-out" style="background: radial-gradient(circle at center, #1e193d 0%, #090b1a 80%);">
+        <div class="relative animate-float flex flex-col items-center max-w-md w-full">
+            <!-- Glowing Halo -->
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full glass-strong flex items-center justify-center mb-8 animate-glow relative">
+                <div class="absolute inset-0 rounded-full border border-rosegold/40 animate-ping opacity-20"></div>
+                <i data-lucide="sparkles" class="w-12 h-12 sm:w-14 sm:h-14 text-amberwarm"></i>
+            </div>
+
+            <p class="font-script text-2xl sm:text-3xl text-rosegold mb-2 tracking-wide">A Celestial Keepsake</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-4 tracking-tight">
+                For <span class="text-celestial">Asma</span>
+            </h1>
+            <p class="text-sm sm:text-base text-slate-300/90 font-light mb-10 leading-relaxed">
+                Someone wanted to remind you how deeply appreciated, bright, and rare you truly are. Ready to step inside?
+            </p>
+
+            <button onclick="openGift()" class="group relative px-8 py-4 rounded-full font-medium text-midnight bg-gradient-to-r from-amberwarm via-rosegold to-lavender shadow-[0_0_30px_rgba(232,180,184,0.45)] hover:shadow-[0_0_50px_rgba(246,209,152,0.75)] hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-3 text-base sm:text-lg">
+                <span>Open Your Gift, Asma</span>
+                <i data-lucide="heart" class="w-5 h-5 fill-midnight/80 group-hover:scale-125 transition-transform"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main id="mainExperience" class="relative z-10 opacity-0 transition-opacity duration-1000">
+
+        <!-- 2. HERO WELCOME -->
+        <section class="min-h-screen flex flex-col items-center justify-center px-6 pt-20 pb-16 text-center relative">
+            <div class="max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm text-amberwarm mb-6 animate-twinkle">
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amberwarm"></i>
+                    <span>Dedicated with warmth & admiration</span>
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amberwarm"></i>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold leading-tight mb-6 tracking-tight">
+                    <span class="block text-white" data-editable="hero_title_line1">For Asma</span>
+                    <span class="block text-celestial mt-2 italic font-normal" data-editable="hero_title_line2">A Little Universe of Appreciation</span>
+                </h1>
+
+                <p class="text-base sm:text-lg md:text-xl text-slate-200/85 font-light max-w-2xl mx-auto leading-relaxed mb-10" data-editable="hero_subtitle">
+                    Last time was a small spark — this time, I wanted to build you a whole night sky. A quiet, glowing corner of the internet filled with reminders of how extraordinary you are.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#open-when" class="px-8 py-3.5 rounded-full glass-strong text-white font-medium hover:border-amberwarm/60 hover:scale-105 transition-all flex items-center gap-2.5 group">
+                        <span>Explore Your Keepsake</span>
+                        <i data-lucide="arrow-down" class="w-4 h-4 text-amberwarm group-hover:translate-y-1 transition-transform"></i>
+                    </a>
+                    <a href="#wish-sky" class="px-7 py-3.5 rounded-full text-rosegold hover:text-white border border-rosegold/30 hover:bg-rosegold/10 transition-all text-sm sm:text-base flex items-center gap-2">
+                        <i data-lucide="flame" class="w-4 h-4"></i>
+                        <span>Release a Wish Lantern</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Gentle scroll hint -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60 animate-bounce">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-slate-300">Scroll</span>
+                <div class="w-[1px] h-8 bg-gradient-to-b from-amberwarm to-transparent"></div>
+            </div>
+        </section>
+
+        <!-- 3. INTERACTIVE "OPEN WHEN..." / REASONS & WISHES CARDS -->
+        <section id="open-when" class="py-24 px-6 max-w-6xl mx-auto reveal">
+            <div class="text-center mb-16">
+                <p class="font-script text-3xl text-rosegold mb-2">Little Envelopes of Light</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mb-4">Open When Your Heart Needs It</h2>
+                <p class="text-slate-300/80 max-w-xl mx-auto text-sm sm:text-base">Tap any card below to flip it open and reveal a note tucked away just for you.</p>
+            </div>
+
+            <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Cards are dynamically populated via JavaScript for clean state & Edit Mode persistence -->
+            </div>
+        </section>
+
+        <!-- 4. MEMORY / CONSTELLATION TIMELINE -->
+        <section id="timeline" class="py-24 px-6 max-w-5xl mx-auto reveal">
+            <div class="text-center mb-16">
+                <p class="font-script text-3xl text-lavender mb-2">Written in the Stars</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mb-4">Our Constellation Timeline</h2>
+                <p class="text-slate-300/80 max-w-xl mx-auto text-sm sm:text-base">Every meaningful moment is a star connected by invisible threads of gratitude.</p>
+            </div>
+
+            <div class="relative">
+                <!-- Glowing Vertical Center Line (Desktop) / Left Line (Mobile) -->
+                <div class="absolute left-5 md:left-1/2 top-0 bottom-0 w-[2px] md:-translate-x-1/2 bg-gradient-to-b from-transparent via-amberwarm/70 to-transparent shadow-[0_0_12px_rgba(246,209,152,0.5)]"></div>
+
+                <div id="timelineContainer" class="space-y-12 md:space-y-16">
+                    <!-- Timeline nodes populated dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. INTERACTIVE "MAKE A WISH" LANTERN / STAR SKY -->
+        <section id="wish-sky" class="py-24 px-6 max-w-5xl mx-auto reveal">
+            <div class="glass-strong rounded-3xl overflow-hidden relative border border-amberwarm/25 shadow-2xl">
+                <div class="p-8 sm:p-10 text-center relative z-10">
+                    <p class="font-script text-3xl text-amberwarm mb-2">Under the Midnight Sky</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">Make a Wish, Asma</h2>
+                    <p class="text-slate-300/85 max-w-lg mx-auto text-sm sm:text-base mb-6">
+                        Write a dream, a quiet hope, or something you're wishing for right now. Release it and watch your lantern float up into the stars.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto relative z-20">
+                        <input id="wishInput" type="text" maxlength="90" placeholder="Type your wish here..." 
+                            class="flex-1 px-5 py-3.5 rounded-full bg-midnight/70 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-amberwarm/70 text-sm sm:text-base transition-colors">
+                        <button onclick="releaseLantern()" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-amberwarm to-rosegold text-midnight font-semibold hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(246,209,152,0.4)] whitespace-nowrap">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Release to the Sky</span>
+                        </button>
+                    </div>
+
+                    <!-- Affirmation Toast inside Wish Section -->
+                    <div id="wishAffirmation" class="mt-5 min-h-[28px] text-sm sm:text-base font-script text-2xl text-amberwarm opacity-0 transition-opacity duration-700"></div>
+                </div>
+
+                <!-- Interactive Lantern Sky Canvas -->
+                <div class="relative w-full h-72 sm:h-96 bg-gradient-to-b from-midnight/20 via-[#151230]/60 to-[#241a3e]/80 border-t border-white/10">
+                    <canvas id="lanternCanvas" class="w-full h-full block"></canvas>
+                    <div class="absolute bottom-3 right-4 text-[11px] text-slate-400/70 flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3 h-3 text-amberwarm"></i>
+                        <span id="wishCountLabel">0 wishes released tonight</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. COMPLIMENT & LOVE-NOTE GENERATOR -->
+        <section id="reminders" class="py-24 px-6 max-w-3xl mx-auto reveal">
+            <div class="text-center mb-10">
+                <p class="font-script text-3xl text-rosegold mb-2">Whenever You Forget</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Little Reminders For You</h2>
+            </div>
+
+            <div class="glass-strong rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden border border-rosegold/25">
+                <div class="absolute -top-10 -left-10 w-32 h-32 bg-rosegold/10 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-lavender/10 rounded-full blur-2xl"></div>
+
+                <i data-lucide="quote" class="w-10 h-10 text-amberwarm/40 mx-auto mb-6"></i>
+                
+                <div class="min-h-[110px] flex items-center justify-center mb-8">
+                    <p id="complimentText" class="font-serif text-xl sm:text-2xl md:text-3xl italic text-white leading-relaxed transition-all duration-500">
+                        "Your kindness has a quiet way of making even ordinary days feel softer and brighter."
+                    </p>
+                </div>
+
+                <button onclick="nextCompliment()" class="px-7 py-3.5 rounded-full glass border border-amberwarm/40 text-amberwarm hover:bg-amberwarm/15 hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2.5 text-sm sm:text-base font-medium">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Give me a little reminder</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 8. GRAND FINALE LETTER -->
+        <section id="letter" class="py-24 px-6 max-w-3xl mx-auto reveal">
+            <div class="glass-strong rounded-3xl p-8 sm:p-12 md:p-16 relative border border-amberwarm/30 shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
+                <!-- Decorative Corner Stars -->
+                <i data-lucide="sparkle" class="w-5 h-5 text-amberwarm/60 absolute top-6 left-6"></i>
+                <i data-lucide="sparkle" class="w-5 h-5 text-amberwarm/60 absolute top-6 right-6"></i>
+                <i data-lucide="sparkle" class="w-5 h-5 text-rosegold/60 absolute bottom-6 left-6"></i>
+                <i data-lucide="sparkle" class="w-5 h-5 text-rosegold/60 absolute bottom-6 right-6"></i>
+
+                <div class="text-center mb-10">
+                    <p class="text-xs uppercase tracking-[0.25em] text-amberwarm/80 mb-2">A Closing Note</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white" data-editable="letter_heading">Dear Asma,</h2>
+                </div>
+
+                <div class="space-y-5 text-slate-200/90 leading-relaxed text-base sm:text-lg font-light" data-editable="letter_body">
+                    <p>If I could gather every warm thought, every genuine smile, and every quiet moment of gratitude I have for you and turn them into stars, they would light up an entire sky.</p>
+                    <p>I know life moves fast and sometimes the world feels heavier than it should. So I wanted you to have a place you can return to whenever you want a gentle pause—a reminder that you are deeply valued, fiercely capable, and never walking alone.</p>
+                    <p>Thank you for being exactly who you are. May the coming days bring you peace that stays, laughter that echoes, and dreams that unfold even more beautifully than you imagined.</p>
+                </div>
+
+                <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div class="text-center sm:text-left">
+                        <p class="text-sm text-slate-400">Always cheering for you,</p>
+                        <p class="font-script text-3xl sm:text-4xl text-celestial mt-1" data-editable="letter_signature">With all my warmth</p>
+                    </div>
+
+                    <button onclick="celebrateFinale()" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-lavender via-rosegold to-amberwarm text-midnight font-semibold hover:scale-105 active:scale-95 transition-all flex items-center gap-2 shadow-[0_0_25px_rgba(232,180,184,0.4)]">
+                        <i data-lucide="party-popper" class="w-4 h-4"></i>
+                        <span>Celebrate Again</span>
+                    </button>
+                </div>
+            </div>
+
+            <footer class="text-center mt-16 pb-8 text-xs text-slate-400/70">
+                <p>Crafted with care as a digital keepsake for Asma • May your sky always be full of light ✨</p>
+            </footer>
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT: Interactive Systems, Animations & Local Persistence -->
+    <script>
+        // --- DEFAULT DATA (Customizable via Edit Mode & Saved in localStorage) ---
+        const DEFAULT_CARDS = [
+            {
+                id: 'card_1',
+                icon: 'smile',
+                accent: 'text-amberwarm',
+                title: 'Open when you need a smile',
+                message: 'Remember that you have the kind of laugh that instantly softens the room. Whatever made today feel heavy doesn’t get to keep your joy. Take a deep breath—better moments are already on their way to you.'
+            },
+            {
+                id: 'card_2',
+                icon: 'moon',
+                accent: 'text-lavender',
+                title: 'Open when you’re tired',
+                message: 'You are allowed to rest without guilt. You’ve carried so much with grace, and even the brightest stars need the quiet dark to shine. Drink some water, let your shoulders drop, and be gentle with yourself tonight.'
+            },
+            {
+                id: 'card_3',
+                icon: 'shield-check',
+                accent: 'text-rosegold',
+                title: 'Open when you doubt yourself',
+                message: 'Look back at everything you once thought you couldn’t handle—and notice how you’re still standing here, wiser and stronger. You underestimate your own brilliance far too often. I believe in you completely.'
+            },
+            {
+                id: 'card_4',
+                icon: 'heart',
+                accent: 'text-rosegold',
+                title: 'Something I admire about you',
+                message: 'Your warmth feels genuine and effortless. The way you care about the people around you, the thoughtfulness in your little gestures, and the quiet strength you hold inside—those are rare treasures.'
+            },
+            {
+                id: 'card_5',
+                icon: 'sparkles',
+                accent: 'text-amberwarm',
+                title: 'A wish for your future',
+                message: 'I wish you mornings that feel unhurried, doors that open to wonderful surprises, and people who love and appreciate you with the same sincerity you give to the world.'
+            },
+            {
+                id: 'card_6',
+                icon: 'lock-open',
+                accent: 'text-lavender',
+                title: 'A little secret note',
+                message: 'Every single time I think about creating something meaningful, your name is the first one that comes to mind. Making you smile, even for a few seconds, is genuinely one of my favorite things.'
+            }
+        ];
+
+        const DEFAULT_TIMELINE = [
+            {
+                id: 'tl_1',
+                date: 'Chapter I',
+                title: 'The Beginning',
+                description: 'Some paths cross quietly, yet end up leaving the warmest mark. From the very first conversations, it was clear there was something genuinely special about your energy.'
+            },
+            {
+                id: 'tl_2',
+                date: 'Chapter II',
+                title: 'Shared Laughter',
+                description: 'The effortless jokes, the little inside references, and the moments where time just seemed to slow down—those are the memories that glow the brightest.'
+            },
+            {
+                id: 'tl_3',
+                date: 'Chapter III',
+                title: 'Quiet Support',
+                description: 'Even on the days when words weren’t enough, knowing we could check in, listen, and encourage each other meant more than you probably realize.'
+            },
+            {
+                id: 'tl_4',
+                date: 'Chapter IV',
+                title: 'Looking Ahead',
+                description: 'The best chapters are still waiting to be written. Here’s to every new adventure, milestone, and starry night yet to come.'
+            }
+        ];
+
+        const COMPLIMENTS = [
+            "Your kindness has a quiet way of making even ordinary days feel softer and brighter.",
+            "You bring a warmth into conversations that is genuinely impossible to fake.",
+            "The world is noticeably better simply because you are in it, Asma.",
+            "Your resilience is inspiring—you handle storms with a grace most people never see.",
+            "You deserve love and appreciation that feels as calm and steady as it is joyful.",
+            "Never forget how rare it is to have both a sharp mind and such a gentle heart.",
+            "Even on your quietest days, you leave a lasting positive impression on people.",
+            "You have a wonderful way of making others feel heard, valued, and understood.",
+            "I’m endlessly grateful for the light and laughter you share.",
+            "You are allowed to take up space, celebrate your wins, and be proud of yourself.",
+            "Your smile could genuinely compete with a sky full of shooting stars.",
+            "Thank you for never losing your authenticity in a world that tries to rush everyone.",
+            "Whatever you are working toward right now, I know you are going to shine.",
+            "You make small moments feel worth remembering.",
+            "Just a gentle reminder: you are appreciated far more than words can fit on a screen.",
+            "You radiate the kind of rare energy that makes people want to be their best selves."
+        ];
+
+        const AFFIRMATIONS = [
+            "Your wish is drifting among the stars ✨",
+            "May the universe carry that dream straight to you 🌙",
+            "Every beautiful thing starts as a quiet wish 💫",
+            "Released into the night sky — believe in its magic 🏮",
+            "Somewhere up there, a star just got a little brighter for you 🌟"
+        ];
+
+        let isEditMode = false;
+        let currentComplimentIndex = 0;
+        let wishCount = 0;
+
+        // --- STORAGE HELPERS ---
+        function loadSavedText(key, fallback) {
+            try {
+                const saved = localStorage.getItem('asma_gift_' + key);
+                return saved !== null ? saved : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function saveText(key, value) {
+            try {
+                localStorage.setItem('asma_gift_' + key, value);
+            } catch (e) {
+                // Ignore storage quota errors
+            }
+        }
+
+        // --- RENDER DYNAMIC SECTIONS ---
+        function renderCards() {
+            const grid = document.getElementById('cardsGrid');
+            grid.innerHTML = DEFAULT_CARDS.map((card, index) => {
+                const savedTitle = loadSavedText(card.id + '_title', card.title);
+                const savedMsg = loadSavedText(card.id + '_msg', card.message);
+                return `
+                <div class="flip-card cursor-pointer group" onclick="handleCardClick(event, this)">
+                    <div class="flip-card-inner">
+                        <!-- Front -->
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-8 text-center border border-white/10 group-hover:border-amberwarm/40 transition-colors">
+                            <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                                <i data-lucide="${card.icon}" class="w-7 h-7 ${card.accent}"></i>
+                            </div>
+                            <h3 class="font-serif text-xl sm:text-2xl text-white font-medium leading-snug mb-3" data-editable="${card.id}_title">${savedTitle}</h3>
+                            <span class="text-xs uppercase tracking-[0.2em] text-slate-400 group-hover:text-amberwarm transition-colors">Tap to open</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-card-back glass-strong flex flex-col items-center justify-center p-7 text-center border border-rosegold/40">
+                            <p class="font-script text-2xl text-amberwarm mb-2">For You</p>
+                            <p class="text-sm sm:text-[15px] text-slate-100/95 leading-relaxed font-light" data-editable="${card.id}_msg">${savedMsg}</p>
+                            <span class="mt-4 text-[11px] uppercase tracking-[0.15em] text-rosegold/80">Tap to close</span>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function renderTimeline() {
+            const container = document.getElementById('timelineContainer');
+            container.innerHTML = DEFAULT_TIMELINE.map((item, idx) => {
+                const isEven = idx % 2 === 0;
+                const savedDate = loadSavedText(item.id + '_date', item.date);
+                const savedTitle = loadSavedText(item.id + '_title', item.title);
+                const savedDesc = loadSavedText(item.id + '_desc', item.description);
+
+                return `
+                <div class="relative flex flex-col md:flex-row items-start md:items-center ${isEven ? 'md:flex-row-reverse' : ''}">
+                    <!-- Constellation Star Node -->
+                    <div class="absolute left-5 md:left-1/2 w-5 h-5 -translate-x-1/2 rounded-full bg-amberwarm shadow-[0_0_20px_rgba(246,209,152,0.9)] border-4 border-midnight z-10 mt-6 md:mt-0"></div>
+                    
+                    <!-- Spacer for Desktop Alternating Layout -->
+                    <div class="hidden md:block md:w-1/2"></div>
+                    
+                    <!-- Content Card -->
+                    <div class="w-full pl-14 md:pl-0 md:w-1/2 ${isEven ? 'md:pr-12' : 'md:pl-12'}">
+                        <div class="glass rounded-2xl p-6 sm:p-7 hover:border-amberwarm/40 transition-all duration-300">
+                            <span class="inline-block text-xs uppercase tracking-[0.2em] text-amberwarm mb-2" data-editable="${item.id}_date">${savedDate}</span>
+                            <h3 class="font-serif text-2xl text-white font-semibold mb-2" data-editable="${item.id}_title">${savedTitle}</h3>
+                            <p class="text-sm sm:text-base text-slate-300/90 leading-relaxed font-light" data-editable="${item.id}_desc">${savedDesc}</p>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function handleCardClick(event, cardElement) {
+            // Prevent flipping if user is clicking inside editable text during Edit Mode
+            if (isEditMode && event.target.hasAttribute('data-editable')) {
+                return;
+            }
+            cardElement.classList.toggle('flipped');
+        }
+
+        // --- EDIT MODE TOGGLE ---
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            document.body.classList.toggle('edit-mode', isEditMode);
+            
+            const btnLabel = document.getElementById('editModeLabel');
+            const notice = document.getElementById('editNotice');
+            const editableElements = document.querySelectorAll('[data-editable]');
+
+            if (isEditMode) {
+                btnLabel.textContent = 'Save & Done';
+                notice.classList.remove('hidden');
+                editableElements.forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                    el.addEventListener('input', handleTextEdit);
+                });
+            } else {
+                btnLabel.textContent = 'Edit Mode';
+                notice.classList.add('hidden');
+                editableElements.forEach(el => {
+                    el.removeAttribute('contenteditable');
+                    el.removeEventListener('input', handleTextEdit);
+                });
+            }
+        }
+
+        function handleTextEdit(e) {
+            const key = e.target.getAttribute('data-editable');
+            if (key) {
+                saveText(key, e.target.innerHTML);
+            }
+        }
+
+        function restoreStaticEditableContent() {
+            document.querySelectorAll('[data-editable]').forEach(el => {
+                const key = el.getAttribute('data-editable');
+                const saved = loadSavedText(key, null);
+                if (saved !== null) {
+                    el.innerHTML = saved;
+                }
+            });
+        }
+
+        // --- OPENING GATE & CELEBRATION ---
+        function openGift() {
+            const gate = document.getElementById('openingGate');
+            const main = document.getElementById('mainExperience');
+
+            gate.style.opacity = '0';
+            gate.style.transform = 'scale(1.06)';
+            gate.style.pointerEvents = 'none';
+
+            setTimeout(() => {
+                gate.classList.add('hidden');
+                main.classList.remove('opacity-0');
+                triggerScrollReveal();
+            }, 700);
+
+            launchConfetti(160);
+        }
+
+        function celebrateFinale() {
+            launchConfetti(180);
+        }
+
+        // --- COMPLIMENT GENERATOR ---
+        function nextCompliment() {
+            const textEl = document.getElementById('complimentText');
+            textEl.style.opacity = '0';
+            textEl.style.transform = 'translateY(8px)';
+
+            setTimeout(() => {
+                currentComplimentIndex = (currentComplimentIndex + 1) % COMPLIMENTS.length;
+                textEl.textContent = `"${COMPLIMENTS[currentComplimentIndex]}"`;
+                textEl.style.opacity = '1';
+                textEl.style.transform = 'translateY(0)';
+            }, 280);
+        }
+
+        // --- SCROLL REVEAL OBSERVER ---
+        function triggerScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            reveals.forEach(r => observer.observe(r));
+        }
+
+        // --- CANVAS 1: ANIMATED STARFIELD BACKGROUND ---
+        const starCanvas = document.getElementById('starfieldCanvas');
+        const starCtx = starCanvas.getContext('2d');
+        let stars = [];
+
+        function resizeStarCanvas() {
+            starCanvas.width = window.innerWidth;
+            starCanvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const count = Math.min(180, Math.floor((starCanvas.width * starCanvas.height) / 9000));
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * starCanvas.width,
+                    y: Math.random() * starCanvas.height,
+                    radius: Math.random() * 1.6 + 0.3,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.015 + 0.005,
+                    drift: Math.random() * 0.12 + 0.02
+                });
+            }
+        }
+
+        function animateStars() {
+            starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+            stars.forEach(s => {
+                s.alpha += s.speed;
+                s.y -= s.drift;
+                if (s.y < 0) s.y = starCanvas.height;
+
+                const opacity = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.75;
+                starCtx.beginPath();
+                starCtx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                starCtx.fillStyle = `rgba(255, 245, 230, ${opacity})`;
+                starCtx.fill();
+            });
+            requestAnimationFrame(animateStars);
+        }
+
+        // --- CANVAS 2: GENTLE CURSOR SPARKLE TRAIL ---
+        const sparkleCanvas = document.getElementById('sparkleCanvas');
+        const sparkleCtx = sparkleCanvas.getContext('2d');
+        let sparkles = [];
+
+        function resizeSparkleCanvas() {
+            sparkleCanvas.width = window.innerWidth;
+            sparkleCanvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.35) {
+                sparkles.push({
+                    x: e.clientX,
+                    y: e.clientY,
+                    size: Math.random() * 2.8 + 1,
+                    life: 1,
+                    vx: (Math.random() - 0.5) * 0.8,
+                    vy: (Math.random() - 0.5) * 0.8 - 0.4,
+                    color: ['#f6d198', '#e8b4b8', '#c8b6ff'][Math.floor(Math.random() * 3)]
+                });
+            }
+        });
+
+        function animateSparkles() {
+            sparkleCtx.clearRect(0, 0, sparkleCanvas.width, sparkleCanvas.height);
+            sparkles.forEach((p, idx) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life -= 0.025;
+                if (p.life <= 0) {
+                    sparkles.splice(idx, 1);
+                } else {
+                    sparkleCtx.globalAlpha = p.life;
+                    sparkleCtx.fillStyle = p.color;
+                    sparkleCtx.beginPath();
+                    sparkleCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    sparkleCtx.fill();
+                }
+            });
+            sparkleCtx.globalAlpha = 1;
+            requestAnimationFrame(animateSparkles);
+        }
+
+        // --- CANVAS 3: CONFETTI / GLOWING PETALS BURST ---
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let petals = [];
+
+        function resizeConfettiCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+
+        function launchConfetti(count = 120) {
+            const colors = ['#f6d198', '#e8b4b8', '#c8b6ff', '#ffffff', '#ffd6e0'];
+            for (let i = 0; i < count; i++) {
+                petals.push({
+                    x: confettiCanvas.width * 0.5 + (Math.random() - 0.5) * 200,
+                    y: confettiCanvas.height * 0.45,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: Math.random() * -12 - 3,
+                    gravity: 0.18 + Math.random() * 0.08,
+                    size: Math.random() * 7 + 4,
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 8,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    life: 1
+                });
+            }
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            petals.forEach((p, idx) => {
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vx *= 0.99;
+                p.rotation += p.rotSpeed;
+                if (p.y > confettiCanvas.height + 30) {
+                    petals.splice(idx, 1);
+                } else {
+                    confettiCtx.save();
+                    confettiCtx.translate(p.x, p.y);
+                    confettiCtx.rotate((p.rotation * Math.PI) / 180);
+                    confettiCtx.fillStyle = p.color;
+                    confettiCtx.globalAlpha = Math.max(0, p.life);
+                    confettiCtx.beginPath();
+                    confettiCtx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+                    confettiCtx.fill();
+                    confettiCtx.restore();
+                }
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+
+        // --- CANVAS 4: INTERACTIVE WISH LANTERN SKY ---
+        const lanternCanvas = document.getElementById('lanternCanvas');
+        const lanternCtx = lanternCanvas.getContext('2d');
+        let lanterns = [];
+
+        function resizeLanternCanvas() {
+            const parent = lanternCanvas.parentElement;
+            lanternCanvas.width = parent.clientWidth;
+            lanternCanvas.height = parent.clientHeight;
+        }
+
+        function seedAmbientLanterns() {
+            for (let i = 0; i < 6; i++) {
+                lanterns.push({
+                    x: Math.random() * lanternCanvas.width,
+                    y: Math.random() * lanternCanvas.height,
+                    vy: -(Math.random() * 0.35 + 0.15),
+                    sway: Math.random() * Math.PI * 2,
+                    size: Math.random() * 6 + 9,
+                    text: '',
+                    ambient: true
+                });
+            }
+        }
+
+        function releaseLantern() {
+            const input = document.getElementById('wishInput');
+            const wishText = input.value.trim();
+            const affirmationEl = document.getElementById('wishAffirmation');
+
+            lanterns.push({
+                x: lanternCanvas.width * (0.25 + Math.random() * 0.5),
+                y: lanternCanvas.height + 20,
+                vy: -(Math.random() * 0.6 + 0.65),
+                sway: Math.random() * Math.PI * 2,
+                size: 16,
+                text: wishText.length > 28 ? wishText.slice(0, 28) + '…' : wishText,
+                ambient: false
+            });
+
+            wishCount++;
+            document.getElementById('wishCountLabel').textContent = 
+                `${wishCount} ${wishCount === 1 ? 'wish' : 'wishes'} released tonight`;
+
+            input.value = '';
+            affirmationEl.textContent = AFFIRMATIONS[Math.floor(Math.random() * AFFIRMATIONS.length)];
+            affirmationEl.style.opacity = '1';
+            setTimeout(() => { affirmationEl.style.opacity = '0'; }, 4500);
+        }
+
+        // Allow pressing Enter to release wish
+        document.getElementById('wishInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') releaseLantern();
+        });
+
+        function animateLanterns() {
+            lanternCtx.clearRect(0, 0, lanternCanvas.width, lanternCanvas.height);
+
+            lanterns.forEach((l, idx) => {
+                l.y += l.vy;
+                l.sway += 0.02;
+                const drawX = l.x + Math.sin(l.sway) * 14;
+
+                // Soft glowing halo
+                const grad = lanternCtx.createRadialGradient(drawX, l.y, 2, drawX, l.y, l.size * 2.8);
+                grad.addColorStop(0, 'rgba(246, 209, 152, 0.75)');
+                grad.addColorStop(0.5, 'rgba(232, 180, 184, 0.25)');
+                grad.addColorStop(1, 'rgba(246, 209, 152, 0)');
+                lanternCtx.fillStyle = grad;
+                lanternCtx.beginPath();
+                lanternCtx.arc(drawX, l.y, l.size * 2.8, 0, Math.PI * 2);
+                lanternCtx.fill();
+
+                // Lantern body
+                lanternCtx.fillStyle = '#fde6b3';
+                lanternCtx.beginPath();
+                lanternCtx.roundRect(drawX - l.size * 0.45, l.y - l.size * 0.6, l.size * 0.9, l.size * 1.1, 4);
+                lanternCtx.fill();
+
+                // Optional floating wish snippet
+                if (l.text) {
+                    lanternCtx.font = '12px Poppins, sans-serif';
+                    lanternCtx.fillStyle = 'rgba(255, 245, 230, 0.85)';
+                    lanternCtx.textAlign = 'center';
+                    lanternCtx.fillText(l.text, drawX, l.y + l.size + 14);
+                }
+
+                // Loop ambient lanterns or prune released ones
+                if (l.y < -50) {
+                    if (l.ambient) {
+                        l.y = lanternCanvas.height + 30;
+                        l.x = Math.random() * lanternCanvas.width;
+                    } else {
+                        lanterns.splice(idx, 1);
+                    }
+                }
+            });
+
+            requestAnimationFrame(animateLanterns);
+        }
+
+        // --- INITIALIZATION ---
+        window.addEventListener('resize', () => {
+            resizeStarCanvas();
+            resizeSparkleCanvas();
+            resizeConfettiCanvas();
+            resizeLanternCanvas();
+        });
+
+        window.onload = function () {
+            renderCards();
+            renderTimeline();
+            restoreStaticEditableContent();
+            lucide.createIcons();
+
+            resizeStarCanvas();
+            resizeSparkleCanvas();
+            resizeConfettiCanvas();
+            resizeLanternCanvas();
+            seedAmbientLanterns();
+
+            animateStars();
+            animateSparkles();
+            animateConfetti();
+            animateLanterns();
+        };
+    </script>
+</body>
+</html>
